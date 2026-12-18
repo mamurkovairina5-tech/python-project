@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Алина — мастер маникюра{% endblock %}</title>
+
+  <!-- Шрифты: Philosopher для заголовков, Nunito для текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap и наши стили (они подключены после Bootstrap и переопределяют его) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+      <a class="brand" href="/">Алина <span>мастер маникюра</span></a>
+      <nav class="d-flex align-items-center gap-3">
+        <a class="nav-link-plain" href="/">Главная</a>
+        <a class="nav-link-plain" href="/gallery">Галерея</a>
+        <a class="nav-link-plain" href="/my">Мои записи</a>
+        <a class="nav-link-plain" href="/master">Кабинет мастера</a>
+        <a class="btn btn-primary rounded-pill px-4" href="/book">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- JavaScript Bootstrap: нужен для переключения фото в галерее -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

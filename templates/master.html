@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% block title %}Кабинет мастера{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h2 mb-0">Кабинет мастера</h1>
+  <a href="/logout" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Выйти</a>
+</div>
+
+{% if message %}
+  <div class="alert alert-success py-2">{{ message }}</div>
+{% endif %}
+
+<!-- Вкладки -->
+<ul class="nav nav-tabs mb-4">
+  <li class="nav-item"><a class="nav-link {% if tab == 'records' %}active{% endif %}" href="/master?tab=records">Записи</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'add' %}active{% endif %}" href="/master?tab=add">Новая запись</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'services' %}active{% endif %}" href="/master?tab=services">Услуги</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'analytics' %}active{% endif %}" href="/master?tab=analytics">Аналитика</a></li>
+</ul>
+
+
+{% if tab == "records" %}
+  <!-- ВКЛАДКА «ЗАПИСИ» -->
+  <form method="get" action="/master" class="card card-body mb-4">
+    <input type="hidden" name="tab" value="records">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Дата с</label>
+        <input type="date" name="date_from" value="{{ date_from }}" class="form-control" onchange="this.form.submit()">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Дата по</label>
+        <input type="date" name="date_to" value="{{ date_to }}" class="form-control" onchange="this.form.submit()">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Статус</label>
+        <select name="status" class="form-select" onchange="this.form.submit()">
+          {% for option in ["all", "Запланировано", "Завершено", "Отменено"] %}
+            <option value="{{ option }}" {% if selected_status == option %}selected{% endif %}>
+              {% if option == "all" %}Все{% else %}{{ option }}{% endif %}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <a href="/master?tab=records&date_from={{ today }}&date_to={{ today }}" class="btn btn-outline-primary rounded-pill">Сегодня</a>
+        <a href="/master?tab=records" class="btn btn-outline-secondary rounded-pill">Сбросить</a>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-muted small">Найдено записей: <strong>{{ appointments|length }}</strong></p>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Время</th>
+          <th>Клиент</th>
+          <th>Телефон</th>
+          <th>Услуга</th>
+          <th>Стоимость</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in appointments %}
+          <tr>
+            <td>{{ item.date }}</td>
+            <td><strong>{{ item.time }}</strong></td>
+            <td>{{ item.client_name }} {{ item.client_last_name }}</td>
+            <td>{{ item.client_phone_number or "—" }}</td>
+            <td>{{ item.service }}</td>
+            <td>{{ item.price }} ₽</td>
+            <td>
+              {% if item.status == "Запланировано" %}
+                <!-- Для запланированной записи можно выбрать новый статус -->
+                <form method="post" action="/master/status">
+                  <input type="hidden" name="appointment_id" value="{{ item.id }}">
+                  <input type="hidden" name="status_filter" value="{{ selected_status }}">
+                  <input type="hidden" name="date_from" value="{{ date_from }}">
+                  <input type="hidden" name="date_to" value="{{ date_to }}">
+                  <select name="new_status" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="Запланировано" selected>Запланировано</option>
+                    <option value="Завершено">Отметить: Завершено</option>
+                    <option value="Отменено">Отметить: Отменено</option>
+                  </select>
+                </form>
+              {% elif item.status == "Завершено" %}
+                <span class="status status-done">Завершено</span>
+              {% else %}
+                <span class="status status-cancel">{{ item.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">Записей за выбранный период нет.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+
+{% elif tab == "add" %}
+  <!-- ВКЛАДКА «НОВАЯ ЗАПИСЬ» -->
+  <div class="card mx-auto" style="max-width: 640px;">
+    <div class="card-body p-4">
+      <h2 class="h4 mb-3">Новая запись</h2>
+
+      <!-- Сначала выбираем дату: страница обновляется и показывает свободное время на этот день -->
+      <form method="get" action="/master" class="mb-4" style="max-width: 220px;">
+        <input type="hidden" name="tab" value="add">
+        <label class="form-label">Дата *</label>
+        <input type="date" name="add_date" value="{{ add_date }}" class="form-control" onchange="this.form.submit()">
+      </form>
+
+      <form method="post" action="/master/add" class="row g-3">
+        <input type="hidden" name="date" value="{{ add_date }}">
+        <div class="col-md-6">
+          <label class="form-label">Имя *</label>
+          <input type="text" name="client_name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Фамилия</label>
+          <input type="text" name="client_last_name" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Телефон</label>
+          <input type="tel" name="client_phone_number" class="form-control" placeholder="+7 (999) 000-00-00"
+                 pattern="[0-9+\(\)\s\-]{10,}" title="Введите номер полностью, например +7 (999) 000-00-00">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Статус</label>
+          <select name="status" class="form-select">
+            <option value="Запланировано" selected>Запланировано</option>
+            <option value="Завершено">Завершено</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Услуга *</label>
+          <select name="service" id="service-select" class="form-select" required>
+            {% for s in services %}
+              <option value="{{ s.name }}">{{ s.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Стоимость, ₽ *</label>
+          <input type="number" name="price" id="price-input" class="form-control" min="0" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Время *</label>
+          {% if free_times %}
+            <select name="time" class="form-select" required>
+              {% for slot in free_times %}
+                <option value="{{ slot }}">{{ slot }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <p class="text-muted mb-0">На эту дату свободного времени нет.</p>
+          {% endif %}
+        </div>
+        <div class="col-12 d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary rounded-pill px-4" {% if not free_times %}disabled{% endif %}>Сохранить запись</button>
+          <a href="/master?tab=records" class="btn btn-outline-secondary rounded-pill px-4">Отмена</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // prices — словарь вида {"Маникюр": 1500, ...}, его передал Python
+    const prices = {{ prices | tojson }};
+    const serviceSelect = document.getElementById("service-select");
+    const priceInput = document.getElementById("price-input");
+
+    // При выборе услуги подставляем её стоимость в поле
+    function fillPrice() {
+      priceInput.value = prices[serviceSelect.value];
+    }
+
+    serviceSelect.addEventListener("change", fillPrice);
+    fillPrice();
+  </script>
+
+
+{% elif tab == "services" %}
+  <!-- ВКЛАДКА «УСЛУГИ» -->
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Добавить услугу</h2>
+          <form method="post" action="/master/services/add" class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Название *</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Стоимость, ₽ *</label>
+              <input type="number" name="base_price" class="form-control" min="0" required>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Длительность, мин</label>
+              <input type="number" name="duration_minutes" value="60" class="form-control" min="10" step="5">
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary rounded-pill px-4">Добавить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-2">Список услуг</h2>
+
+          {% for s in services %}
+            <form method="post" action="/master/services/update" class="row g-2 align-items-center border-top py-3">
+              <input type="hidden" name="service_id" value="{{ s.id }}">
+              <div class="col-12 col-md-3 fw-semibold">{{ s.name }}</div>
+              <div class="col-6 col-md-3">
+                <div class="input-group input-group-sm">
+                  <input type="number" name="base_price" value="{{ s.base_price }}" min="0" class="form-control" required>
+                  <span class="input-group-text">₽</span>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="input-group input-group-sm">
+                  <input type="number" name="duration_minutes" value="{{ s.duration_minutes }}" min="10" step="5" class="form-control" required>
+                  <span class="input-group-text">мин</span>
+                </div>
+              </div>
+              <div class="col-12 col-md-3 d-flex gap-1">
+                <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill flex-fill">Сохранить</button>
+                <!-- formaction отправляет ту же форму на другой адрес: так работает кнопка «Удалить» -->
+                <button type="submit" formaction="/master/services/delete" class="btn btn-outline-danger btn-sm rounded-pill"
+                        onclick="return confirm('Удалить услугу? Старые записи сохранятся.')">Удалить</button>
+              </div>
+            </form>
+          {% else %}
+            <p class="text-muted">Услуг пока нет.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{% elif tab == "analytics" %}
+  <!-- ВКЛАДКА «АНАЛИТИКА» -->
+  <form method="get" action="/master" class="card card-body mb-4">
+    <input type="hidden" name="tab" value="analytics">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Период</label>
+        <select name="period" class="form-select" onchange="this.form.submit()">
+          <option value="week" {% if period == "week" %}selected{% endif %}>Неделя</option>
+          <option value="month" {% if period == "month" %}selected{% endif %}>Месяц</option>
+          <option value="year" {% if period == "year" %}selected{% endif %}>Год</option>
+          <option value="custom" {% if period == "custom" %}selected{% endif %}>Свой диапазон</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">С</label>
+        <input type="date" name="analytics_from" value="{{ analytics_from }}" class="form-control">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">По</label>
+        <input type="date" name="analytics_to" value="{{ analytics_to }}" class="form-control">
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary rounded-pill px-4">Показать</button>
+        <a href="/master?tab=analytics" class="btn btn-outline-secondary rounded-pill px-4">Сброс</a>
+      </div>
+    </div>
+  </form>
+
+  <!-- Главные цифры -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="card h-100"><div class="card-body">
+        <div class="text-muted small">Выручка</div>
+        <div class="stat-value">{{ revenue }} ₽</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card h-100"><div class="card-body">
+        <div class="text-muted small">Завершённых визитов</div>
+        <div class="stat-value">{{ done_count }}</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card h-100"><div class="card-body">
+        <div class="text-muted small">Средний чек</div>
+        <div class="stat-value">{{ average_check }} ₽</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card h-100"><div class="card-body">
+        <div class="text-muted small">Отмены</div>
+        <div class="stat-value">{{ cancel_percent }}%</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Графики (картинки, нарисованные в Python через matplotlib) -->
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5 mb-3">Выручка</h2>
+        <img class="chart" src="data:image/png;base64,{{ revenue_by_period_chart }}" alt="Выручка">
+      </div></div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5 mb-3">Выручка по услугам</h2>
+        {% if revenue_chart %}
+          <img class="chart" src="data:image/png;base64,{{ revenue_chart }}" alt="Выручка по услугам">
+        {% else %}
+          <p class="text-muted">Данных за период нет.</p>
+        {% endif %}
+      </div></div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5 mb-3">Популярность услуг</h2>
+        {% if popularity_chart %}
+          <img class="chart" src="data:image/png;base64,{{ popularity_chart }}" alt="Популярность услуг">
+        {% else %}
+          <p class="text-muted">Данных за период нет.</p>
+        {% endif %}
+      </div></div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5">Завершённые и отменённые записи</h2>
+        <p class="text-muted small">Завершено: {{ done_count }} · Отменено: {{ cancelled_count }}</p>
+        {% if status_chart %}
+          <img class="chart" src="data:image/png;base64,{{ status_chart }}" alt="Завершённые и отменённые записи">
+        {% else %}
+          <p class="text-muted">Данных за период нет.</p>
+        {% endif %}
+      </div></div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

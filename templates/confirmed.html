@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Вы записаны{% endblock %}
+
+{% block content %}
+<div class="card mx-auto" style="max-width: 560px;">
+  <div class="card-body p-4">
+    <div class="check-mark">✓</div>
+    <h1 class="h2 mb-3">Вы записаны!</h1>
+
+    <p class="mb-1"><strong>Мастер:</strong> {{ master }}</p>
+    <p class="mb-1"><strong>Клиент:</strong> {{ appointment.client_name }}</p>
+    <p class="mb-1"><strong>Услуга:</strong> {{ appointment.service }}</p>
+    <p class="mb-1"><strong>Когда:</strong> {{ date_text }} в {{ appointment.time }}</p>
+    <p class="mb-4"><strong>Стоимость:</strong> <span class="price">{{ appointment.price }} ₽</span></p>
+
+    <p class="text-muted small">Если планы изменятся, запись можно отменить в разделе «Мои записи».</p>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/my" class="btn btn-primary rounded-pill px-4">Мои записи</a>
+      <a href="/book" class="btn btn-outline-secondary rounded-pill px-4">Записаться ещё</a>
+      <a href="/" class="btn btn-outline-secondary rounded-pill px-4">На главную</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

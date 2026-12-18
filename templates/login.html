@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Вход для мастера{% endblock %}
+
+{% block content %}
+<div class="card login-box">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-3">Вход в кабинет</h1>
+
+    {% if error %}
+      <div class="alert alert-danger py-2">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/login">
+      <label for="password" class="form-label">Пароль</label>
+      <input id="password" type="password" name="password" class="form-control mb-3" required autofocus>
+      <button type="submit" class="btn btn-primary rounded-pill w-100">Войти</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

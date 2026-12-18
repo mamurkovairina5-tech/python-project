@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Мои записи{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Мои записи</h1>
+
+{% if message %}
+  <div class="alert alert-success py-2">{{ message }}</div>
+{% endif %}
+{% if error %}
+  <div class="alert alert-danger py-2">{{ error }}</div>
+{% endif %}
+
+<!-- Поиск записей по номеру телефона -->
+<form method="get" action="/my" class="card card-body mb-4" style="max-width: 560px;">
+  <label for="phone" class="form-label">Номер телефона, на который вы записывались</label>
+  <div class="d-flex gap-2">
+    <input id="phone" type="tel" name="phone" value="{{ phone }}" class="form-control"
+           placeholder="+7 (999) 000-00-00" required>
+    <button type="submit" class="btn btn-primary rounded-pill px-4">Найти</button>
+  </div>
+</form>
+
+{% if searched %}
+  <!-- Предстоящие записи: их можно отменить -->
+  <h2 class="h4 mb-3">Предстоящие</h2>
+  <div class="row g-3 mb-5">
+    {% for a in upcoming %}
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5">{{ a.service }}</h3>
+            <p class="mb-1">{{ a.date[8:10] }}.{{ a.date[5:7] }}.{{ a.date[:4] }} в {{ a.time }}</p>
+            <p class="mb-3"><span class="price">{{ a.price }} ₽</span></p>
+
+            <form method="post" action="/my/cancel" onsubmit="return confirm('Отменить запись?')">
+              <input type="hidden" name="appointment_id" value="{{ a.id }}">
+              <input type="hidden" name="phone" value="{{ phone }}">
+              <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Отменить запись</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12">
+        <p class="text-muted mb-0">Предстоящих записей нет. <a href="/book">Записаться</a></p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- История: прошедшие и отменённые записи -->
+  <h2 class="h4 mb-3">История</h2>
+  {% if history %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr><th>Дата</th><th>Время</th><th>Услуга</th><th>Стоимость</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+          {% for a in history %}
+            <tr>
+              <td>{{ a.date[8:10] }}.{{ a.date[5:7] }}.{{ a.date[:4] }}</td>
+              <td>{{ a.time }}</td>
+              <td>{{ a.service }}</td>
+              <td>{{ a.price }} ₽</td>
+              <td>
+                {% if a.status == "Завершено" %}
+                  <span class="status status-done">Завершено</span>
+                {% else %}
+                  <span class="status status-cancel">{{ a.status }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">Здесь пока пусто.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

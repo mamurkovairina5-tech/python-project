@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Галерея работ{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Галерея работ</h1>
+
+{% if photos %}
+  <!-- Большое фото с кнопками «назад» и «вперёд» (карусель Bootstrap, работает без своего JavaScript) -->
+  <div id="gallery-carousel" class="carousel slide gallery-carousel">
+    <div class="carousel-inner">
+      {% for photo in photos %}
+        <div class="carousel-item {% if loop.first %}active{% endif %}">
+          <img src="{{ url_for('static', path='/img/gallery/' ~ photo) }}" class="d-block w-100" alt="Пример работы {{ loop.index }}">
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#gallery-carousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Назад</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#gallery-carousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Вперёд</span>
+    </button>
+  </div>
+
+  <!-- Маленькие фото: клик по любому показывает его в большой карусели -->
+  <div class="row g-2 mt-3 gallery-thumbs">
+    {% for photo in photos %}
+      <div class="col-3 col-md-2">
+        <button type="button" class="thumb-btn" data-bs-target="#gallery-carousel" data-bs-slide-to="{{ loop.index0 }}"
+                aria-label="Показать фото {{ loop.index }}">
+          <img src="{{ url_for('static', path='/img/gallery/' ~ photo) }}" class="work-photo" alt="">
+        </button>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-box">Фото пока не загружены. Положите их в папку static/img/gallery.</div>
+{% endif %}
+{% endblock %}

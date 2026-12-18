@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Алина — мастер маникюра и педикюра{% endblock %}
+
+{% block content %}
+
+<!-- Первый экран: кто такая Алина и кнопка записи -->
+<section class="row g-5 align-items-center">
+  <div class="col-md-7">
+    <h1 class="hero-title">Алина — мастер маникюра и педикюра</h1>
+    <p class="text-muted fs-5 mb-1">{{ studio_address }}</p>
+    <p class="mb-4">Телефон: <strong>{{ master_phone }}</strong></p>
+    <a class="btn btn-primary btn-lg rounded-pill px-5" href="/book">Записаться</a>
+  </div>
+
+  <div class="col-md-5 d-flex flex-column align-items-center">
+    {% if has_master_photo %}
+      <div class="hero-photo">
+        <img src="{{ url_for('static', path='/img/master.png') }}?v={{ photo_version }}" alt="Алина">
+      </div>
+    {% else %}
+      <div class="hero-photo hero-photo-empty">Фото мастера</div>
+    {% endif %}
+    <div class="nails" aria-hidden="true">
+      <span class="nail"></span><span class="nail"></span><span class="nail"></span><span class="nail"></span><span class="nail"></span>
+    </div>
+  </div>
+</section>
+
+<!-- О мастере и карта -->
+<section class="page-section row g-5">
+  <div class="col-md-6">
+    <h2 class="h3 mb-3">О мастере</h2>
+    <ul class="list-unstyled about-list mb-3">
+      <li>🧚‍♀️ Фея маникюра и педикюра</li>
+      <li>⭐ Стаж работы 8 лет</li>
+      <li>⭐ За стерильность и за качество работы</li>
+    </ul>
+    <p class="quote mb-4">Мой залог успеха — стремление к совершенству, а не простое желание славы 🌷</p>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="h5 mb-2">Часы работы</h3>
+        <p class="mb-1">Понедельник — пятница: {{ work_hours_text }}</p>
+        <p class="text-muted mb-0">Суббота и воскресенье — выходные. Записаться можно онлайн на любое свободное время.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <h2 class="h3 mb-3">На карте</h2>
+    <p class="text-muted mb-2">{{ studio_address }}</p>
+    {% if map_url %}
+      <img src="{{ map_url }}" alt="Карта: {{ studio_address }}" class="img-fluid rounded-4 border" style="max-width: 85%;">
+    {% else %}
+      <div class="empty-box">Карта временно недоступна.</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Три самые популярные услуги -->
+<section class="page-section">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 mb-0">Популярные услуги</h2>
+    <a class="btn btn-outline-secondary btn-sm rounded-pill" href="/book">Все услуги</a>
+  </div>
+
+  <div class="row g-3">
+    {% for s in popular_services %}
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <span class="dot dot-{{ loop.index0 }} mb-3"></span>
+            <h3 class="h5">{{ s.name }}</h3>
+            <p class="text-muted mb-3">{{ s.duration_minutes }} мин</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="price">{{ s.base_price }} ₽</span>
+              <a class="btn btn-primary btn-sm rounded-pill px-3" href="/book?step=2&service={{ s.name|urlencode }}">Записаться</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12"><div class="empty-box">Услуги пока не добавлены.</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Примеры работ -->
+<section class="page-section">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 mb-0">Примеры работ</h2>
+    <a class="btn btn-outline-secondary btn-sm rounded-pill" href="/gallery">Вся галерея</a>
+  </div>
+  <div class="row g-3">
+    {% for img_name in work_images %}
+      <div class="col-6 col-md-4">
+        <img src="{{ url_for('static', path='/img/gallery/' ~ img_name) }}" alt="Пример работы" class="work-photo">
+      </div>
+    {% else %}
+      <div class="col-12"><div class="empty-box">Фото работ не загружены.</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
