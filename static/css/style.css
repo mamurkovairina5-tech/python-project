@@ -1,0 +1,421 @@
+/* ---------- Цвета и шрифты ---------- */
+:root {
+  --berry: #6B1D3F;
+  --berry-dark: #4C1229;
+  --paper: #F8F2F5;
+  --line: #E9DCE2;
+  --ink: #2B1B24;
+  --muted: #7B6773;
+  --gold: #B8924A;
+
+  /* цвета лаков */
+  --polish-1: #6B1D3F;
+  --polish-2: #E4788A;
+  --polish-3: #EBC9BC;
+  --polish-4: #B9A3D6;
+  --polish-5: #8FB09A;
+
+  --bs-body-font-family: "Nunito", system-ui, sans-serif;
+  --bs-body-color: #2B1B24;
+  --bs-body-color-rgb: 43, 27, 36;
+  --bs-body-bg: #F8F2F5;
+  --bs-secondary-color: #7B6773;
+  --bs-link-color-rgb: 107, 29, 63;
+  --bs-link-hover-color-rgb: 76, 18, 41;
+  --bs-border-color: #E9DCE2;
+}
+
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5, .brand {
+  font-family: "Philosopher", Georgia, serif;
+  font-weight: 700;
+}
+
+/* ---------- Кнопки ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--berry);
+  --bs-btn-border-color: var(--berry);
+  --bs-btn-hover-bg: var(--berry-dark);
+  --bs-btn-hover-border-color: var(--berry-dark);
+  --bs-btn-active-bg: var(--berry-dark);
+  --bs-btn-active-border-color: var(--berry-dark);
+  --bs-btn-disabled-bg: var(--berry);
+  --bs-btn-disabled-border-color: var(--berry);
+  --bs-btn-focus-shadow-rgb: 107, 29, 63;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--berry);
+  --bs-btn-border-color: var(--berry);
+  --bs-btn-hover-bg: var(--berry);
+  --bs-btn-hover-border-color: var(--berry);
+  --bs-btn-active-bg: var(--berry);
+  --bs-btn-active-border-color: var(--berry);
+  --bs-btn-focus-shadow-rgb: 107, 29, 63;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--muted);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-color: var(--berry);
+  --bs-btn-hover-border-color: var(--berry);
+}
+
+/* ---------- Поля форм ---------- */
+.form-control, .form-select {
+  border-radius: 12px;
+  border-color: var(--line);
+  padding: 0.6rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--berry);
+  box-shadow: 0 0 0 0.25rem rgba(107, 29, 63, 0.15);
+}
+
+/* ---------- Карточки ---------- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+/* ---------- Шапка ---------- */
+.site-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+
+.brand {
+  font-size: 1.6rem;
+  color: var(--berry);
+  text-decoration: none;
+}
+
+.brand span {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-left: 0.4rem;
+}
+
+.nav-link-plain {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-link-plain:hover {
+  color: var(--berry);
+}
+
+/* ---------- Главная: первый экран ---------- */
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--berry-dark);
+  margin-bottom: 1rem;
+}
+
+.hero-photo {
+  width: 250px;
+  height: 310px;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 125px 125px 24px 24px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+  transform-origin: 50% 30%;
+}
+
+.hero-photo-empty {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--muted);
+}
+
+/* Ряд "ноготков" под фото */
+.nails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: -28px;
+  position: relative;
+}
+
+.nail {
+  position: relative;
+  width: 36px;
+  height: 54px;
+  border: 3px solid #fff;
+  border-radius: 18px 18px 10px 10px;
+}
+
+.nail::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  width: 6px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.nail:nth-child(1), .dot-0 { background: var(--polish-1); }
+.nail:nth-child(2), .dot-1 { background: var(--polish-2); }
+.nail:nth-child(3), .dot-2 { background: var(--polish-3); }
+.nail:nth-child(4), .dot-3 { background: var(--polish-4); }
+.nail:nth-child(5), .dot-4 { background: var(--polish-5); }
+
+/* ---------- Разделы главной ---------- */
+.page-section {
+  margin-top: 4rem;
+}
+
+.about-list li {
+  padding: 0.35rem 0;
+}
+
+.quote {
+  border-left: 3px solid var(--gold);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.price {
+  font-family: "Philosopher", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.work-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+
+.empty-box {
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Онлайн-запись ---------- */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.steps li + li::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--line);
+  margin-right: 0.25rem;
+}
+
+.steps .num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  font-size: 0.85rem;
+}
+
+.steps .done .num { border-color: var(--berry); color: var(--berry); }
+.steps .active { color: var(--berry); }
+.steps .active .num { background: var(--berry); border-color: var(--berry); color: #fff; }
+
+.service-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.service-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.service-option input:checked + .service-card {
+  border-color: var(--berry);
+  background: #FBF3F6;
+}
+
+.service-option input:focus-visible + .service-card {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Подтверждение записи ---------- */
+.check-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--polish-5);
+  color: #fff;
+  font-size: 1.8rem;
+}
+
+/* ---------- Кабинет мастера ---------- */
+.nav-tabs {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-tabs .nav-link {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--berry);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--berry);
+  background: transparent;
+  border-bottom-color: var(--berry);
+}
+
+.table {
+  --bs-table-bg: #fff;
+  --bs-table-border-color: var(--line);
+}
+
+.table thead th {
+  background-color: #F1E6EB;
+  color: var(--berry-dark);
+  font-weight: 700;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-done { background: #DCEBE1; color: #2F5D40; }
+.status-cancel { background: #F8DDE2; color: #8A2B3D; }
+
+.stat-value {
+  font-family: "Philosopher", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.chart {
+  max-width: 100%;
+  height: auto;
+}
+
+.login-box {
+  max-width: 420px;
+  margin: 3rem auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- Красная кнопка (отмена и удаление) ---------- */
+.btn-outline-danger {
+  --bs-btn-color: #A8324A;
+  --bs-btn-border-color: #E4B3BD;
+  --bs-btn-hover-bg: #A8324A;
+  --bs-btn-hover-border-color: #A8324A;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #A8324A;
+  --bs-btn-active-border-color: #A8324A;
+  --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 168, 50, 74;
+}
+
+/* ---------- Галерея ---------- */
+.gallery-carousel {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.gallery-carousel img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.gallery-carousel .carousel-control-prev-icon,
+.gallery-carousel .carousel-control-next-icon {
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
+}
+
+.gallery-thumbs {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.thumb-btn {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
